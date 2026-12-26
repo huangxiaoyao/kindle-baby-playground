@@ -1,0 +1,24 @@
+# Build outputs
+/dist/
+/build/
+/backups/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Runtime state on Kindle (never commit personal state)
+baby-playground/bin/nosleep.flag
+baby-playground/**/*.log
+
+# Test temporary files
+baby-playground/app/_*.html

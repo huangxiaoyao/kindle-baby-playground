@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN" style="visibility:hidden">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>宝宝乐园</title>
+<script>
+window.onerror = function (msg, url, line) {
+  try {
+    document.documentElement.style.visibility = 'visible';
+    var box = document.getElementById('app') || document.body || document.documentElement;
+    box.innerHTML = '<pre style="font-size:22px;white-space:pre-wrap;padding:16px;">JS错误: ' + msg + '\n文件: ' + url + '\n行: ' + line + '</pre>';
+  } catch (e) {}
+  return true;
+};
+</script>
+<script>
+/* 启动引导（必须在首帧绘制前完成）：
+   1) Kindle 老 WebKit 不支持 rem，必须直接使用 px 版样式表（ink.px.css），
+      否则会先按“没有样式”的默认尺寸画一帧（画面很大），等脚本动态补上 px 样式才缩回正常。
+   2) 这里用 document.write 在解析阶段就同步写入 <link>，阻塞首帧直到样式就绪；
+      并把 html 初始设为 visibility:hidden，首屏渲染完成后才显示。 */
+(function () {
+  var d = document, w = window;
+  var ua = navigator.userAgent || '';
+  var eink = /Kindle|Silk|KFAP|KFSU|KFAU|KFT|KFM|KFK|armv7l/i.test(ua) || !!w.kindle || (w.location && w.location.protocol === 'file:');
+  var probe = d.createElement('div');
+  probe.style.cssText = 'position:absolute;left:-9999px;width:1rem;height:1rem;';
+  var remOk = !!probe.style.width;
+  var usePx = !remOk || eink;
+  var base = 16;
+  if (!usePx) {
+    var vw = w.innerWidth || d.documentElement.clientWidth || 600;
+    var vh = w.innerHeight || d.documentElement.clientHeight || 800;
+    base = Math.max(9.5, Math.floor(Math.min(vw / 37.5, vh / 41.5, 22) * 10) / 10);
+    d.documentElement.style.fontSize = base + 'px';
+  }
+  w.BB_BOOT = { px: usePx, base: base, eink: eink };
+  if (usePx) {
+    document.write('<link rel="stylesheet" id="ink-px-css" href="ink.px.css?v=20">');
+  } else {
+    document.write('<link rel="stylesheet" id="ink-rem-css" href="ink.css?v=20">');
+  }
+  w.setTimeout(function () { d.documentElement.style.visibility = 'visible'; }, 2500);
+})();
+</script>
+</head>
+<body>
+<div id="eink-flash"></div>
+<div id="shell">
+  <div id="app"><pre style="font-size:22px;padding:16px;">正在加载...</pre></div>
+</div>
+<script src="data.js?v=20"></script>
+<script src="app.js?v=20"></script>
+<script>
+(function () {
+  var d = document, box = d.getElementById('app');
+  if (box && box.innerHTML.indexOf('正在加载') !== -1) {
+    box.innerHTML = '<pre style="font-size:22px;padding:16px;">脚本没有执行（app.js 被拦截或语法不被支持）</pre>';
+  }
+  d.documentElement.style.visibility = 'visible';
+})();
+</script>
+</body>
+</html>

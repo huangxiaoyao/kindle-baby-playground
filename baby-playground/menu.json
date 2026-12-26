@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "name": "宝宝乐园",
+      "priority": 1,
+      "action": "bin/launch_waf.sh",
+      "exitmenu": true
+    },
+    {
+      "name": "宝宝乐园 · 设置",
+      "priority": 2,
+      "items": [
+        {
+          "name": "用系统浏览器打开 (备用)",
+          "priority": 1,
+          "action": "bin/launch_browser.sh",
+          "exitmenu": true
+        },
+        {
+          "name": "开启防休眠 (记住·电源键不锁屏)",
+          "priority": 2,
+          "action": "bin/prevent_sleep.sh 1"
+        },
+        {
+          "name": "恢复自动锁屏 (电源键可锁屏)",
+          "priority": 3,
+          "action": "bin/prevent_sleep.sh 0"
+        },
+        {
+          "name": "清理系统注册 (卸载前点此)",
+          "priority": 4,
+          "action": "bin/uninstall_waf.sh"
+        }
+      ]
+    }
+  ]
+}

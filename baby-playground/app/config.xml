@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets"
+        xmlns:kindle="http://kindle.amazon.com/ns/widget-extensions"
+        id="com.baby.inkplayground"
+        version="1.0"
+        viewmodes="application">
+  <name xml:lang="zh">宝宝墨纸乐园</name>
+  <name xml:lang="en">Baby Inky Playground</name>
+  <content src="index.html" />
+  <feature name="http://kindle.amazon.com/apis" required="false">
+    <param name="appmgr" value="yes"/>
+    <param name="chrome" value="yes"/>
+    <param name="device" value="yes"/>
+  </feature>
+  <kindle:settings>
+    <kindle:setting name="internetRequired" value="no"/>
+    <kindle:setting name="registrationRequired" value="no"/>
+  </kindle:settings>
+</widget>

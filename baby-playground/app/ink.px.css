@@ -1,0 +1,1785 @@
+/* 宝宝墨纸乐园 - 专为 Kindle 墨水屏优化（纯黑白、无动画、表格固定布局、兼容老旧 WebKit） */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #000000;
+  font-family: "Songti SC", "Heiti SC", "PingFang SC", "Noto Sans CJK SC", "Droid Sans Fallback", sans-serif;
+  line-height: 1.35;
+  overflow-x: hidden;
+}
+
+html {
+  font-size: 16px;
+}
+
+#eink-flash {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  z-index: 9999;
+}
+
+#app.has-bottom-bar {
+  padding-bottom: 67.2px;
+}
+.has-bottom-bar .action-row {
+  position: fixed;
+  left: 14.4px;
+  right: auto;
+  bottom: 9.6px;
+  width: 571.2px;
+  max-width: 100%;
+  margin: 0;
+  border-spacing: 9.6px 0;
+  z-index: 80;
+  table-layout: fixed;
+}
+
+#shell {
+  width: 600px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 8.8px 14.4px 10.4px 14.4px;
+}
+
+table {
+  border-collapse: separate;
+  width: 100%;
+  table-layout: fixed;
+}
+
+img {
+  display: block;
+  margin: 0 auto;
+  border: 0;
+}
+
+/* 顶部导航栏 */
+.topbar {
+  border-spacing: 0;
+  margin-bottom: 7.2px;
+}
+
+.topbar td {
+  vertical-align: middle;
+}
+
+.topbar .side-l {
+  width: 147.2px;
+  text-align: left;
+}
+
+.topbar .side-r {
+  width: 147.2px;
+  text-align: right;
+}
+
+.topbar .mid {
+  text-align: center;
+}
+
+.app-title {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.64px;
+}
+
+.app-sub {
+  font-size: 13.12px;
+  color: #333333;
+  margin-top: 1.28px;
+}
+
+/* 通用药丸按钮 */
+.pill {
+  display: inline-block;
+  padding: 7.2px 15.2px;
+  font-size: 16.32px;
+  font-weight: 700;
+  color: #000000;
+  background: #ffffff;
+  border: 2.56px solid #000000;
+  border-radius: 32px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.pill-dark {
+  background: #000000;
+  color: #ffffff;
+}
+
+.pill-soft {
+  background: #e6e6e6;
+  color: #000000;
+}
+
+.pill-sm {
+  padding: 5.6px 11.52px;
+  font-size: 14.72px;
+}
+
+.pill-nav {
+  padding: 7.68px 15.2px;
+  font-size: 16.64px;
+  border-width: 2.88px;
+  white-space: nowrap;
+}
+
+.btn-big {
+  display: block;
+  width: 100%;
+  padding: 11.52px 9.6px;
+  font-size: 19.2px;
+  font-weight: 700;
+  color: #000000;
+  background: #ffffff;
+  border: 2.88px solid #000000;
+  border-radius: 35.2px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.btn-big-dark {
+  background: #000000;
+  color: #ffffff;
+}
+
+/* 首页 2x3 大卡片网格 */
+.lobby-banner {
+  border: 2.56px solid #000000;
+  border-radius: 16px;
+  padding: 6.4px 12.8px;
+  margin-bottom: 8.32px;
+  text-align: center;
+  font-size: 15.36px;
+  background: #f2f2f2;
+  font-weight: 700;
+}
+
+.lobby-grid {
+  border-spacing: 8.8px;
+  margin: -8.8px;
+  width: 588.8px;
+}
+
+.lobby-card {
+  border: 2.88px solid #000000;
+  border-radius: 18.4px;
+  background: #ffffff;
+  padding: 8.8px 7.2px 8px 7.2px;
+  text-align: center;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.lobby-card img {
+  width: 88px;
+  height: 88px;
+  margin-bottom: 4.48px;
+}
+
+.card-title {
+  font-size: 19.52px;
+  font-weight: 700;
+}
+
+.card-desc {
+  font-size: 13.44px;
+  color: #333333;
+  margin-top: 1.92px;
+}
+
+/* 主卡片容器 */
+.stage-card {
+  border: 2.88px solid #000000;
+  border-radius: 20.8px;
+  padding: 9.6px 14.4px 11.2px 14.4px;
+  text-align: center;
+  background: #ffffff;
+}
+
+.stars-row {
+  text-align: center;
+  font-size: 24.8px;
+  letter-spacing: 4.8px;
+  margin-bottom: 7.2px;
+}
+
+.divider {
+  height: 1.92px;
+  background: #000000;
+  margin: 9.6px 19.2px;
+}
+
+/* 提示气泡 */
+.bubble {
+  border: 2.56px solid #000000;
+  border-radius: 16.8px;
+  background: #f2f2f2;
+  padding: 6.72px 12px;
+  font-size: 16.64px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 7.2px;
+}
+
+.bubble-dark {
+  background: #000000;
+  color: #ffffff;
+}
+
+.parent-tip {
+  text-align: center;
+  font-size: 14.72px;
+  color: #222222;
+  margin: 6.4px 0 5.6px 0;
+}
+
+/* 底部双按钮栏 */
+.action-row {
+  border-spacing: 10.4px 0;
+  margin: 9.6px -10.4px 0 -10.4px;
+  width: 592px;
+}
+
+/* 1. 孵动物蛋 2x2 超大蛋格 */
+.egg-grid {
+  border-spacing: 9.6px;
+  margin: -9.6px;
+  width: 590.4px;
+}
+
+.egg-cell {
+  border: 2.88px solid #000000;
+  border-radius: 20px;
+  padding: 8px 7.2px 7.2px 7.2px;
+  text-align: center;
+  vertical-align: middle;
+  cursor: pointer;
+  background: #ffffff;
+}
+
+.egg-cell-open {
+  background: #ffffff;
+  border-width: 4.48px;
+}
+
+.egg-cell-open .egg-label {
+  display: inline-block;
+  background: #000000;
+  color: #ffffff;
+  padding: 2.24px 10.4px;
+  border-radius: 16px;
+}
+
+.egg-cell img {
+  width: 179.2px;
+  height: 179.2px;
+}
+
+.egg-label {
+  font-size: 19.2px;
+  font-weight: 700;
+  margin-top: 4.8px;
+}
+
+.egg-sub {
+  font-size: 14.4px;
+  margin-top: 1.92px;
+}
+
+/* 2. 亲子任务卡 */
+.task-img {
+  width: 307.2px;
+  height: 307.2px;
+  margin: 1.6px auto 4px auto;
+}
+
+.task-word {
+  display: inline-block;
+  margin-top: 3.2px;
+  padding: 3.2px 16px;
+  border: 2.88px solid #000000;
+  border-radius: 22.4px;
+  background: #000000;
+  color: #ffffff;
+  font-size: 31.2px;
+  font-weight: 700;
+  letter-spacing: 1.92px;
+}
+
+.task-en {
+  font-size: 22.72px;
+  font-weight: 700;
+  margin-top: 5.6px;
+}
+
+.task-zh {
+  font-size: 20.48px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* 3. 认一认 · 身边物 (2x3 或 4列 分类标签栏) */
+.tab-bar {
+  border-spacing: 5.6px 5.6px;
+  margin: -5.6px -5.6px 7.2px -5.6px;
+  width: 582.4px;
+}
+
+.tab-btn {
+  display: block;
+  width: 100%;
+  padding: 6.4px 2.4px;
+  font-size: 15.2px;
+  font-weight: 700;
+  text-align: center;
+  border: 2.56px solid #000000;
+  border-radius: 24px;
+  background: #ffffff;
+  color: #000000;
+  cursor: pointer;
+}
+
+.tab-btn-on {
+  background: #000000;
+  color: #ffffff;
+}
+
+.flash-img {
+  width: 291.2px;
+  height: 291.2px;
+  margin: 4px auto;
+  cursor: pointer;
+}
+
+.flash-zh {
+  font-size: 35.2px;
+  font-weight: 700;
+  margin-top: 2.4px;
+}
+
+.flash-en {
+  font-size: 17.28px;
+  color: #333333;
+  margin-top: 1.28px;
+}
+
+.flash-sound {
+  display: inline-block;
+  margin-top: 6.72px;
+  padding: 5.12px 16px;
+  border: 2.4px dashed #000000;
+  border-radius: 19.2px;
+  font-size: 17.28px;
+  font-weight: 700;
+  background: #f2f2f2;
+}
+
+.find-filter {
+  border-spacing: 4.8px 4.8px;
+  margin: -4.8px -4.8px 7.2px -4.8px;
+  width: 580.8px;
+}
+
+.find-fbtn {
+  display: block;
+  width: 100%;
+  padding: 5.76px 1.28px;
+  font-size: 14.08px;
+  font-weight: 700;
+  text-align: center;
+  border: 2.24px solid #000000;
+  border-radius: 17.6px;
+  background: #ffffff;
+  color: #000000;
+  cursor: pointer;
+}
+
+.find-fbtn-on {
+  background: #000000;
+  color: #ffffff;
+}
+
+/* 4. 找谁呀 2选1 / 3选1 */
+.find-prompt {
+  border: 2.88px solid #000000;
+  border-radius: 19.2px;
+  padding: 12px 12.8px;
+  text-align: center;
+  font-size: 22.08px;
+  font-weight: 700;
+  margin-bottom: 12.8px;
+  background: #f2f2f2;
+}
+
+.find-grid {
+  border-spacing: 9.6px;
+  margin: -9.6px;
+  width: 590.4px;
+}
+
+.find-card {
+  border: 3.2px solid #000000;
+  border-radius: 20px;
+  padding: 11.2px 5.6px 9.6px 5.6px;
+  text-align: center;
+  vertical-align: middle;
+  cursor: pointer;
+  background: #ffffff;
+}
+
+.find-card-win {
+  border-width: 4.8px;
+  background: #ffffff;
+}
+
+.find-card-win .find-name {
+  display: inline-block;
+  background: #000000;
+  color: #ffffff;
+  padding: 2.88px 12px;
+  border-radius: 16px;
+}
+
+.find-card-dim {
+  border-style: dashed;
+}
+
+.find-card img {
+  width: 256px;
+  height: 256px;
+}
+
+.find-card-3 img {
+  width: 172.8px;
+  height: 172.8px;
+}
+
+.find-name {
+  font-size: 19.84px;
+  font-weight: 700;
+  margin-top: 7.2px;
+}
+
+/* 5. 嘀嘀出发 (2x6 车型选择栏) */
+.veh-tabs {
+  border-spacing: 4.8px 4.8px;
+  margin: -4.8px -4.8px 8px -4.8px;
+  width: 580.8px;
+}
+
+.veh-tab {
+  display: block;
+  width: 100%;
+  padding: 6.72px 1.28px;
+  font-size: 14.08px;
+  font-weight: 700;
+  text-align: center;
+  border: 2.4px solid #000000;
+  border-radius: 17.6px;
+  background: #ffffff;
+  color: #000000;
+  cursor: pointer;
+}
+
+.veh-tab-on {
+  background: #000000;
+  color: #ffffff;
+}
+
+.track-box {
+  border: 2.88px solid #000000;
+  border-radius: 21.6px;
+  padding: 16px 11.2px 16px 11.2px;
+  background: #ffffff;
+}
+
+.track-scene {
+  border-spacing: 0;
+  margin-top: 8px;
+}
+
+.track-slot {
+  height: 227.2px;
+  vertical-align: bottom;
+  text-align: center;
+  border-bottom: 3.52px solid #000000;
+  padding-bottom: 5.6px;
+  cursor: pointer;
+}
+
+.track-slot-sky {
+  border-bottom: 2.56px dashed #000000;
+}
+
+.track-slot img {
+  width: 182.4px;
+  height: 182.4px;
+}
+
+.track-flag {
+  font-size: 35.2px;
+  font-weight: 700;
+}
+
+.track-dots {
+  text-align: center;
+  font-size: 19.2px;
+  letter-spacing: 8px;
+  margin-top: 10.4px;
+}
+
+.horn-banner {
+  min-height: 49.6px;
+  border: 2.56px dashed #000000;
+  border-radius: 16px;
+  background: #f2f2f2;
+  padding: 8.8px 12.8px;
+  font-size: 21.12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* 6. 点一点 · 变魔法画板 */
+.stamp-bar {
+  border-spacing: 3.84px 3.84px;
+  margin: -3.84px -3.84px 5.12px -3.84px;
+  width: 590.4px;
+  table-layout: fixed;
+}
+.stamp-bar .tab-btn {
+  padding: 5.44px 0.32px;
+  font-size: 13.76px;
+  border-radius: 15.2px;
+}
+
+.canvas-wrap {
+  border: 3.2px solid #000000;
+  border-radius: 18.4px;
+  background: #ffffff;
+  padding: 3.2px;
+  text-align: center;
+}
+
+#magic-canvas {
+  display: block;
+  width: 100%;
+  height: 432px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+/* 家长说明页 */
+.guide-box {
+  border: 2.56px solid #000000;
+  border-radius: 18.4px;
+  padding: 14.4px 16px;
+  margin-bottom: 12px;
+  background: #ffffff;
+  font-size: 15.68px;
+}
+
+.guide-h {
+  font-size: 18.4px;
+  font-weight: 700;
+  margin-bottom: 7.2px;
+}
+
+.guide-p {
+  margin: 4.8px 0;
+}
+
+.diag-code {
+  font-family: monospace;
+  font-size: 13.12px;
+  background: #f2f2f2;
+  border: 1.92px solid #000000;
+  border-radius: 9.6px;
+  padding: 8.8px 10.4px;
+  word-break: break-all;
+}
+
+/* ===================== V1.1 新增 ===================== */
+
+/* 首页 3x3 九宫格（V1.2 压缩后一屏放下 15 个入口） */
+.lobby-grid.lobby-grid-3 {
+  border-spacing: 5.44px;
+  margin: -5.44px;
+  width: 585.6px;
+}
+.lobby-grid-3 .lobby-card {
+  padding: 5.44px 2.4px 4.8px 2.4px;
+  border-width: 2.24px;
+  border-radius: 13.6px;
+  vertical-align: middle;
+}
+.lobby-grid-3 .lobby-card img {
+  width: 51.2px;
+  height: 51.2px;
+  margin-bottom: 1.92px;
+}
+.lobby-grid-3 .card-title {
+  font-size: 15.2px;
+}
+.lobby-grid-3 .card-desc {
+  font-size: 9.92px;
+  margin-top: 0.64px;
+}
+.lobby-sec {
+  text-align: center;
+  font-size: 14.4px;
+  font-weight: 700;
+  color: #222222;
+  margin: 8px 0 6.4px 0;
+  letter-spacing: 0.96px;
+}
+.lobby-banner {
+  margin-bottom: 6.72px;
+}
+
+/* 7. 小熊跳跳 */
+.jump-tabs {
+  border-spacing: 3.52px 3.84px;
+  margin: -4px -3.52px 3.2px -3.52px;
+  width: 587.2px;
+  table-layout: fixed;
+}
+.jump-tabs .veh-tab {
+  padding: 5.44px 0.32px;
+  font-size: 14.08px;
+}
+.jump-stage {
+  position: relative;
+  height: 435.2px;
+  border: 3.2px solid #000000;
+  border-radius: 21.6px;
+  background: #ffffff;
+  overflow: hidden;
+  cursor: pointer;
+}
+.jump-word {
+  position: absolute;
+  top: 8.8px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 24.8px;
+  font-weight: 700;
+  z-index: 3;
+}
+.jump-ground {
+  position: absolute;
+  left: 20.8px;
+  right: 20.8px;
+  bottom: 15.2px;
+  height: 3.52px;
+  background: #000000;
+  z-index: 1;
+}
+.jump-img {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  width: 307.2px;
+  height: 307.2px;
+  margin-left: -153.6px;
+  z-index: 2;
+}
+.jump-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 12.48px;
+  width: 176px;
+  height: 8.8px;
+  margin-left: -88px;
+  border-radius: 50%;
+  background: #000000;
+  z-index: 1;
+}
+.jump-shadow-air {
+  width: 99.2px;
+  margin-left: -49.6px;
+}
+
+/* 8. 数一数 */
+.count-tabs {
+  border-spacing: 5.6px 0;
+  margin: 0 -5.6px 7.2px -5.6px;
+  width: 582.4px;
+}
+.count-grid {
+  border-spacing: 3.2px;
+  margin: 2.4px -3.2px 4px -3.2px;
+  width: 584px;
+  table-layout: fixed;
+}
+.count-cell {
+  text-align: center;
+  vertical-align: top;
+  cursor: pointer;
+  padding: 2.4px 0;
+}
+.count-badge {
+  display: block;
+  width: 38.4px;
+  height: 38.4px;
+  line-height: 35.2px;
+  font-size: 20px;
+  font-weight: 700;
+  border: 2.56px solid #000000;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #000000;
+  text-align: center;
+  margin: 0 auto 5.12px auto;
+}
+.count-badge-on {
+  background: #000000;
+  color: #ffffff;
+}
+.count-img {
+  display: block;
+  width: 92.8px;
+  height: 92.8px;
+  margin: 0 auto;
+}
+.count-img-big {
+  width: 121.6px;
+  height: 121.6px;
+}
+.count-img-huge {
+  width: 160px;
+  height: 160px;
+}
+
+/* 9. 找影子 */
+.shadow-top {
+  border: 2.88px solid #000000;
+  border-radius: 20px;
+  background: #ffffff;
+  padding: 8px 11.2px 8.8px 11.2px;
+  text-align: center;
+  margin-bottom: 8px;
+}
+.shadow-target {
+  width: 134.4px;
+  height: 134.4px;
+  padding: 0;
+  margin: 0.8px auto 3.2px auto;
+  background: #ffffff;
+  border: 0;
+  border-radius: 0;
+}
+.shadow-ask {
+  font-size: 19.2px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.shadow-grid {
+  border-spacing: 8.8px;
+  margin: -8.8px;
+  width: 588.8px;
+}
+.shadow-card {
+  border: 3.2px solid #000000;
+  border-radius: 19.2px;
+  padding: 8.8px 5.6px 8px 5.6px;
+  text-align: center;
+  vertical-align: middle;
+  cursor: pointer;
+  background: #ffffff;
+}
+.shadow-card img {
+  width: 214.4px;
+  height: 214.4px;
+}
+.shadow-card-3 img {
+  width: 150.4px;
+  height: 150.4px;
+}
+.shadow-name {
+  font-size: 16.8px;
+  font-weight: 700;
+  margin-top: 5.6px;
+  color: #333333;
+}
+.shadow-card-win {
+  border-width: 4.8px;
+}
+.shadow-card-win .shadow-name {
+  display: inline-block;
+  background: #000000;
+  color: #ffffff;
+  padding: 1.92px 9.6px;
+  border-radius: 14.4px;
+  margin-top: 4.8px;
+}
+.shadow-card-dim {
+  border-style: dashed;
+}
+
+/* ===================== V1.2 多角度启蒙 ===================== */
+
+/* 11. 什么不见了 */
+.mem-row {
+  border-spacing: 5.6px;
+  margin: 1.6px -5.6px 7.2px -5.6px;
+  width: 582.4px;
+  table-layout: fixed;
+}
+.mem-slot {
+  width: 33.33%;
+  text-align: center;
+  vertical-align: top;
+}
+.mem-img {
+  width: 176px;
+  height: 176px;
+  margin: 0 auto 2.88px auto;
+}
+.mem-name {
+  font-size: 15.68px;
+  font-weight: 700;
+}
+.mem-q {
+  width: 176px;
+  height: 176px;
+  line-height: 176px;
+  margin: 0 auto 2.88px auto;
+  border: 2.88px dashed #000000;
+  border-radius: 16px;
+  background: #f2f2f2;
+  font-size: 54.4px;
+  font-weight: 700;
+  color: #000000;
+}
+.mem-slot-hidden .mem-name {
+  color: #333333;
+}
+.mem-ask-sm {
+  text-align: center;
+  font-size: 16.32px;
+  font-weight: 700;
+  margin: 1.6px 0 6.4px 0;
+}
+.mem-opts .shadow-card img {
+  width: 128px;
+  height: 128px;
+}
+.mem-opts .shadow-name {
+  font-size: 14.4px;
+  margin-top: 3.2px;
+}
+
+/* 12. 比一比 */
+.cmp-ask {
+  font-size: 20.8px;
+  font-weight: 700;
+  margin-bottom: 1.6px;
+}
+.cmp-sub {
+  font-size: 13.76px;
+  font-weight: 400;
+  color: #333333;
+}
+.cmp-grid {
+  border-spacing: 8px;
+  margin: -8px;
+  width: 588.8px;
+  table-layout: fixed;
+}
+.cmp-card {
+  width: 50%;
+  height: 320px;
+  vertical-align: middle;
+  text-align: center;
+  border: 3.2px solid #000000;
+  border-radius: 19.2px;
+  background: #ffffff;
+  cursor: pointer;
+  padding: 4.8px 4px;
+}
+.cmp-card-win {
+  border-width: 4.8px;
+  background: #f2f2f2;
+}
+.cmp-card-dim {
+  border-style: dashed;
+}
+.cmp-img-big {
+  width: 246.4px;
+  height: 246.4px;
+  margin: 0 auto;
+}
+.cmp-img-small {
+  width: 118.4px;
+  height: 118.4px;
+  margin: 0 auto;
+}
+.cmp-group {
+  width: 272px;
+  margin: 0 auto;
+  text-align: center;
+}
+.cmp-mini {
+  display: inline-block;
+  width: 88px;
+  height: 88px;
+  margin: 1.28px;
+  vertical-align: middle;
+}
+.cmp-tag {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 1.28px 8.8px;
+  font-size: 13.76px;
+  font-weight: 700;
+  background: #000000;
+  color: #ffffff;
+  border-radius: 12.8px;
+}
+
+/* 13. 找规律 */
+.pat-row {
+  border-spacing: 2.24px;
+  margin: 2.4px -2.24px 8px -2.24px;
+  width: 588.8px;
+  table-layout: fixed;
+}
+.pat-cell {
+  text-align: center;
+  vertical-align: middle;
+}
+.pat-cell img {
+  width: 118.4px;
+  height: 118.4px;
+  margin: 0 auto;
+}
+.pat-q {
+  height: 118.4px;
+  line-height: 118.4px;
+  font-size: 44.8px;
+  font-weight: 700;
+  border: 2.88px dashed #000000;
+  border-radius: 14.4px;
+  background: #f2f2f2;
+}
+.pat-options {
+  margin-top: 1.6px;
+}
+.pat-options .find-card img {
+  width: 134.4px;
+  height: 134.4px;
+}
+
+/* 14. 动物住哪里 */
+.hab-grid {
+  border-spacing: 7.2px;
+  margin: -7.2px;
+  width: 587.2px;
+  table-layout: fixed;
+}
+.hab-card {
+  width: 50%;
+  text-align: center;
+  vertical-align: middle;
+  border: 2.88px solid #000000;
+  border-radius: 17.6px;
+  background: #ffffff;
+  padding: 5.6px 3.2px 5.12px 3.2px;
+  cursor: pointer;
+}
+.hab-card img {
+  width: 128px;
+  height: 128px;
+  margin: 0 auto 1.6px auto;
+}
+.hab-top .shadow-target {
+  width: 134.4px;
+  height: 134.4px;
+}
+.hab-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+.hab-card-win {
+  border-width: 4.8px;
+  background: #f2f2f2;
+}
+.hab-card-dim {
+  border-style: dashed;
+}
+
+/* 15. 启蒙卡册（单屏单图） */
+.deck-tabs {
+  border-spacing: 4.48px;
+  margin: -3.2px -4.48px 7.2px -4.48px;
+  width: 588.8px;
+  table-layout: fixed;
+}
+.deck-tab {
+  padding: 6.08px 0.8px;
+  font-size: 13.44px;
+  font-weight: 700;
+  text-align: center;
+  border: 2.24px solid #000000;
+  border-radius: 14.4px;
+  background: #ffffff;
+  color: #000000;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.deck-tab.tab-btn-on {
+  background: #000000;
+  color: #ffffff;
+}
+.deck-card {
+  border: 3.2px solid #000000;
+  border-radius: 20.8px;
+  background: #ffffff;
+  padding: 7.2px 9.6px 8.8px 9.6px;
+  text-align: center;
+}
+.deck-count {
+  font-size: 13.12px;
+  color: #333333;
+  margin-bottom: 1.6px;
+}
+.deck-img {
+  width: 294.4px;
+  height: 294.4px;
+  margin: 4px auto 3.2px auto;
+}
+.deck-name {
+  font-size: 37.6px;
+  font-weight: 700;
+  letter-spacing: 1.92px;
+  line-height: 1.25;
+}
+.deck-name-sm {
+  font-size: 27.2px;
+  margin-top: 4px;
+}
+.deck-sub {
+  font-size: 16.32px;
+  color: #333333;
+  margin-top: 2.4px;
+}
+.deck-pair {
+  border-spacing: 3.2px;
+  margin: 3.2px -3.2px 0 -3.2px;
+  width: 582.4px;
+  table-layout: fixed;
+}
+.deck-pair-cell {
+  text-align: center;
+  vertical-align: middle;
+}
+.deck-pair-img {
+  width: 147.2px;
+  height: 147.2px;
+  margin: 0 auto;
+}
+.deck-pair-word {
+  font-size: 36.8px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.deck-pair-mid {
+  width: 28.8px;
+  text-align: center;
+  font-size: 17.6px;
+  color: #333333;
+}
+.deck-steps {
+  border-spacing: 2.4px;
+  margin: 4px -2.4px 0 -2.4px;
+  width: 582.4px;
+  table-layout: fixed;
+}
+.deck-step {
+  text-align: center;
+  vertical-align: top;
+}
+.deck-step img {
+  width: 118.4px;
+  height: 118.4px;
+  margin: 0 auto 2.4px auto;
+}
+.deck-step-label {
+  font-size: 14.4px;
+  font-weight: 700;
+}
+.deck-arrow {
+  width: 19.2px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 20.8px;
+  font-weight: 700;
+}
+
+/* ===================== V1.3 新玩法：喂一喂 / 点点看 / 绘本故事 / 哪个不是一伙的 ===================== */
+.feed-top .feed-target {
+  width: 192px;
+  height: 192px;
+}
+.feed-grid {
+  border-spacing: 7.2px;
+  margin: -7.2px -7.2px 5.6px -7.2px;
+  width: 585.6px;
+  table-layout: fixed;
+}
+.feed-opt {
+  text-align: center;
+  vertical-align: middle;
+  border: 3.2px solid #000000;
+  border-radius: 19.2px;
+  padding: 7.2px 3.2px 6.4px 3.2px;
+  background: #ffffff;
+  cursor: pointer;
+}
+.feed-opt img {
+  width: 150.4px;
+  height: 150.4px;
+  margin: 0 auto 2.4px auto;
+}
+.feed-opt .shadow-name {
+  font-size: 16.8px;
+}
+
+.cause-tabs {
+  border-spacing: 4.48px;
+  margin: -3.2px -4.48px 6.4px -4.48px;
+  width: 588.8px;
+  table-layout: fixed;
+}
+.cause-stage {
+  border: 3.2px solid #000000;
+  border-radius: 20.8px;
+  background: #ffffff;
+  padding: 8px 6.4px 7.2px 6.4px;
+  text-align: center;
+  cursor: pointer;
+}
+.cause-img {
+  width: 352px;
+  height: 352px;
+  margin: 0 auto 4px auto;
+}
+.cause-word {
+  font-size: 27.2px;
+  font-weight: 700;
+  letter-spacing: 0.96px;
+  line-height: 1.3;
+}
+.cause-msg {
+  min-height: 51.2px;
+}
+
+.story-meta {
+  text-align: center;
+  font-size: 13.12px;
+  color: #333333;
+  margin: -1.6px 0 3.2px 0;
+}
+.story-img {
+  width: 384px;
+  height: 384px;
+  margin: 1.92px auto 1.92px auto;
+  border: 0;
+  border-radius: 0;
+}
+.story-tabs .deck-tab {
+  padding: 4.16px 0.16px;
+  font-size: 12.48px;
+  letter-spacing: 0;
+}
+.story-sub {
+  min-height: 23.2px;
+}
+.story-name {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 4px;
+}
+.story-sub {
+  font-size: 16.8px;
+  color: #222222;
+  margin-top: 1.6px;
+  line-height: 1.4;
+}
+
+.odd-top .shadow-ask {
+  padding: 2.4px 0;
+}
+.odd-grid {
+  border-spacing: 7.2px;
+  margin: -1.6px -7.2px 5.6px -7.2px;
+  width: 585.6px;
+  table-layout: fixed;
+}
+.odd-card {
+  text-align: center;
+  vertical-align: middle;
+  border: 3.2px solid #000000;
+  border-radius: 19.2px;
+  padding: 7.2px 3.2px 6.4px 3.2px;
+  background: #ffffff;
+  cursor: pointer;
+}
+.odd-card img {
+  width: 172.8px;
+  height: 172.8px;
+  margin: 0 auto 2.4px auto;
+}
+
+/* ===================== v14：首页 4 列紧凑网格 + 3 个新玩法 ===================== */
+.lobby-sec-top {
+  margin-top: 0.8px;
+}
+.lobby-grid.lobby-grid-4 {
+  border-spacing: 4.8px;
+  margin: -4.8px;
+  width: 588.8px;
+  table-layout: fixed;
+}
+.lobby-grid-4 .lobby-card {
+  padding: 4.16px 1.28px 3.52px 1.28px;
+  border-width: 2.24px;
+  border-radius: 12.8px;
+  vertical-align: middle;
+}
+.lobby-grid-4 .lobby-card img {
+  width: 39.2px;
+  height: 39.2px;
+  margin-bottom: 0.96px;
+}
+.lobby-grid-4 .card-title {
+  font-size: 14.08px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.lobby-grid-4 .card-desc {
+  font-size: 9.6px;
+  margin-top: 0.32px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* 20. 它在哪里（方位） */
+.where-card {
+  border: 3.2px solid #000000;
+  border-radius: 20.8px;
+  background: #ffffff;
+  padding: 4.8px 6.4px 4.8px 6.4px;
+  text-align: center;
+  margin: 0.8px 0 4.8px 0;
+}
+.where-img {
+  width: 288px;
+  height: 288px;
+  margin: 0 auto;
+}
+.where-ask {
+  margin-top: 0.8px;
+  margin-bottom: 5.6px;
+  font-size: 16.96px;
+}
+.where-grid {
+  border-spacing: 7.2px;
+  margin: -1.6px -7.2px 1.6px -7.2px;
+  width: 585.6px;
+  table-layout: fixed;
+}
+.where-opt {
+  border: 2.88px solid #000000;
+  border-radius: 16.8px;
+  background: #ffffff;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  padding: 7.2px 1.6px;
+  cursor: pointer;
+  letter-spacing: 0.96px;
+}
+.where-opt-win {
+  background: #000000;
+  color: #ffffff;
+}
+.where-opt-dim {
+  border-style: dashed;
+  color: #777777;
+}
+
+/* 21. 先做什么（生活步骤） */
+.steps-card {
+  border: 3.2px solid #000000;
+  border-radius: 20.8px;
+  background: #ffffff;
+  padding: 4px 6.4px 4.8px 6.4px;
+  text-align: center;
+}
+.steps-count {
+  font-size: 13.12px;
+  color: #333333;
+  margin-bottom: 0.32px;
+}
+.steps-img {
+  width: 240px;
+  height: 240px;
+  margin: 0 auto 0.32px auto;
+}
+.steps-label {
+  font-size: 21.12px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.64px;
+}
+.steps-opts {
+  border-spacing: 6.4px;
+  margin: 0.8px -6.4px 0 -6.4px;
+  width: 585.6px;
+  table-layout: fixed;
+}
+.steps-opt {
+  border: 2.88px solid #000000;
+  border-radius: 16.8px;
+  background: #ffffff;
+  text-align: center;
+  padding: 3.52px 1.28px 4.16px 1.28px;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.steps-opt img {
+  width: 83.2px;
+  height: 83.2px;
+  display: block;
+  margin: 0 auto 0.96px auto;
+}
+.steps-opt-label {
+  font-size: 13.44px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.steps-opt-dim {
+  border-style: dashed;
+  opacity: 0.4;
+}
+.steps-opt-win {
+  background: #000000;
+  color: #ffffff;
+}
+
+/* 22. 跟着做（动作模仿） */
+.move-meta {
+  text-align: center;
+  font-size: 13.44px;
+  color: #333333;
+  margin: 0.32px 0 3.2px 0;
+}
+.move-card {
+  border: 3.2px solid #000000;
+  border-radius: 20.8px;
+  background: #ffffff;
+  padding: 6.4px 8px 6.4px 8px;
+  text-align: center;
+}
+.move-img {
+  width: 368px;
+  height: 368px;
+  margin: 0 auto;
+}
+.move-name {
+  text-align: center;
+  font-size: 35.2px;
+  font-weight: 700;
+  letter-spacing: 1.92px;
+  line-height: 1.25;
+  margin-top: 2.88px;
+}
+.move-sub {
+  text-align: center;
+  font-size: 16.96px;
+  color: #222222;
+  margin-top: 0.96px;
+}
+
+/* v15：主画框加宽（向内边距外扩 9.6px，可用宽度 571.2px → 590.4px，贴近屏幕边缘） */
+.jump-stage, .canvas-wrap, .stage-card, .track-box, .shadow-top, .deck-card,
+.cause-stage, .where-card, .steps-card, .move-card {
+  margin-left: -9.6px;
+  margin-right: -9.6px;
+}
+/* ===================== v19：绘本对话式共读 + 故事演一演 + 3 个 2–3 岁新游戏 ===================== */
+.btn-quiz {
+  border: 2.56px solid #000000;
+  border-radius: 17.6px;
+  background: #f2f2f2;
+  text-align: center;
+  font-size: 16.8px;
+  font-weight: 700;
+  padding: 6.72px 9.6px;
+  cursor: pointer;
+}
+.story-quiz {
+  margin-top: 3.2px;
+}
+.story-quiz-bar {
+  margin: 1.6px 0 0 0;
+}
+.story-quiz-head {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 3.2px 0;
+}
+.story-quiz-ask {
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  padding: 2.88px 3.2px;
+}
+.story-quiz-close {
+  width: 57.6px;
+  text-align: right;
+}
+.quiz-close {
+  display: inline-block;
+  border: 1.92px solid #000000;
+  border-radius: 11.2px;
+  padding: 1.92px 6.4px;
+  font-size: 12.48px;
+  cursor: pointer;
+}
+.story-quiz-opts {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 5.6px 0;
+  margin: 1.6px -5.6px 0 -5.6px;
+}
+.story-quiz-opt {
+  border: 2.56px solid #000000;
+  border-radius: 14.4px;
+  background: #ffffff;
+  text-align: center;
+  padding: 2.88px 2.4px 3.2px 2.4px;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.story-quiz-opt img {
+  width: 54.4px;
+  height: 54.4px;
+  margin: 0 auto 0.8px auto;
+}
+.story-quiz-label {
+  font-size: 13.76px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.story-quiz-win {
+  border-width: 4.8px;
+}
+.story-quiz-win .story-quiz-label {
+  display: inline-block;
+  background: #000000;
+  color: #ffffff;
+  padding: 0.96px 8px;
+  border-radius: 9.6px;
+}
+.story-quiz-dim {
+  border-style: dashed;
+  opacity: 0.4;
+}
+.story-quiz-msg {
+  text-align: center;
+  font-size: 14.08px;
+  color: #222222;
+  margin-top: 3.2px;
+  min-height: 19.2px;
+}
+
+/* 故事演一演 */
+.act-tag {
+  text-align: center;
+  font-size: 14.4px;
+  font-weight: 700;
+  color: #333333;
+  margin: 3.2px 0 4.8px 0;
+}
+.act-ask {
+  border: 2.56px solid #000000;
+  border-radius: 17.6px;
+  background: #f2f2f2;
+  padding: 9.6px 11.2px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 9.6px;
+}
+.act-opts {
+  width: 587.2px;
+  border-spacing: 8px;
+  margin: 0 -8px 6.4px -8px;
+  table-layout: fixed;
+}
+.act-opt {
+  border: 3.2px solid #000000;
+  border-radius: 19.2px;
+  background: #ffffff;
+  text-align: center;
+  padding: 7.2px 4.8px 6.4px 4.8px;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.act-opt img {
+  width: 131.2px;
+  height: 131.2px;
+  margin: 0 auto 2.4px auto;
+}
+.act-opt-label {
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.act-opt-win {
+  border-width: 5.12px;
+}
+.act-opt-win .act-opt-label {
+  display: inline-block;
+  background: #000000;
+  color: #ffffff;
+  padding: 1.28px 9.6px;
+  border-radius: 11.2px;
+}
+.act-msg {
+  text-align: center;
+  font-size: 16px;
+  color: #222222;
+  margin-top: 5.6px;
+  min-height: 38.4px;
+}
+.act-finish {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  margin: 19.2px 0 6.4px 0;
+}
+.act-finish-sub {
+  text-align: center;
+  font-size: 16.8px;
+  color: #333333;
+}
+
+/* 两步小指令 */
+.two-step-prompt {
+  border: 2.88px solid #000000;
+  border-radius: 17.6px;
+  background: #f2f2f2;
+  padding: 8.8px 9.6px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 5.6px;
+}
+.two-step-msg {
+  text-align: center;
+  font-size: 16px;
+  color: #222222;
+  min-height: 25.6px;
+  margin-bottom: 4.8px;
+}
+.two-step-grid {
+  width: 587.2px;
+  border-spacing: 6.4px;
+  margin: 0 -6.4px 4.8px -6.4px;
+  table-layout: fixed;
+}
+.two-step-card {
+  border: 3.2px solid #000000;
+  border-radius: 19.2px;
+  background: #ffffff;
+  text-align: center;
+  padding: 6.4px 3.2px 5.6px 3.2px;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.two-step-card img {
+  width: 131.2px;
+  height: 131.2px;
+  margin: 0 auto 2.4px auto;
+}
+.two-step-name {
+  font-size: 15.2px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.two-step-card-win {
+  border-width: 5.44px;
+}
+.two-step-card-win .two-step-name {
+  display: inline-block;
+  background: #000000;
+  color: #ffffff;
+  padding: 0.96px 8px;
+  border-radius: 9.6px;
+}
+
+/* 情绪小帮手 */
+.feel-ask {
+  border: 2.56px solid #000000;
+  border-radius: 17.6px;
+  background: #f2f2f2;
+  padding: 7.2px 9.6px;
+  text-align: center;
+  font-size: 16.8px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+.feel-face {
+  text-align: center;
+  margin-bottom: 3.2px;
+}
+.feel-face img {
+  width: 192px;
+  height: 192px;
+  margin: 0 auto 0.8px auto;
+}
+.feel-mood {
+  font-size: 14.08px;
+  color: #333333;
+}
+.feel-msg {
+  text-align: center;
+  font-size: 15.2px;
+  color: #222222;
+  min-height: 28.8px;
+  margin-bottom: 3.2px;
+}
+.feel-opts {
+  width: 587.2px;
+  border-spacing: 8px;
+  margin: 0 -8px 0 -8px;
+  table-layout: fixed;
+}
+.feel-opt {
+  border: 3.2px solid #000000;
+  border-radius: 19.2px;
+  background: #ffffff;
+  text-align: center;
+  padding: 5.6px 4.8px 4.8px 4.8px;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.feel-opt img {
+  width: 86.4px;
+  height: 86.4px;
+  margin: 0 auto 1.6px auto;
+}
+.feel-opt-label {
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.feel-opt-win {
+  border-width: 5.12px;
+}
+.feel-opt-win .feel-opt-label {
+  display: inline-block;
+  background: #000000;
+  color: #ffffff;
+  padding: 0.96px 8px;
+  border-radius: 9.6px;
+}
+
+/* 小熊请客·过家家 */
+.pretend-stage {
+  text-align: center;
+  border: 2.56px solid #000000;
+  border-radius: 17.6px;
+  background: #f2f2f2;
+  padding: 4px 8px;
+  margin-bottom: 4px;
+}
+.pretend-host {
+  width: 83.2px;
+  height: 83.2px;
+  margin: 0 auto 0.8px auto;
+}
+.pretend-stage-txt {
+  font-size: 14.4px;
+  font-weight: 700;
+}
+.pretend-ask {
+  text-align: center;
+  font-size: 17.92px;
+  font-weight: 700;
+  line-height: 1.35;
+  min-height: 32px;
+  margin-bottom: 4.8px;
+}
+.pretend-opts {
+  width: 587.2px;
+  border-spacing: 6.4px;
+  margin: 0 -6.4px 4px -6.4px;
+  table-layout: fixed;
+}
+.pretend-opt {
+  border: 3.2px solid #000000;
+  border-radius: 17.6px;
+  background: #ffffff;
+  text-align: center;
+  padding: 5.6px 2.4px 4.8px 2.4px;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.pretend-opt img {
+  width: 108.8px;
+  height: 108.8px;
+  margin: 0 auto 1.92px auto;
+}
+.pretend-opt-label {
+  font-size: 14.08px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pretend-msg {
+  text-align: center;
+  font-size: 15.2px;
+  color: #222222;
+  min-height: 38.4px;
+  line-height: 1.35;
+}
+/* v19 一屏适配：首页 4 行 4 列收紧；绘本「玩一玩」展开时缩小大图，不与底部按钮重叠 */
+.lobby-sec {
+  margin: 6.08px 0 4.8px 0;
+}
+.lobby-grid-4 .lobby-card img {
+  width: 34.4px;
+  height: 34.4px;
+}
+#app.story-quiz-open .story-img {
+  width: 288px;
+  height: 288px;
+}
