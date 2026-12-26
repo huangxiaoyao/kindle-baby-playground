@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(ROOT, "baby-playground", "app", "img")
-PREVIEW_PATH = os.path.join(ROOT, "docs", "cat-stories-contact-sheet.png")
+PREVIEW_PATH = os.path.join(ROOT, "dist", "cat-stories-contact-sheet.png")
 
 N = 480
 S = 3

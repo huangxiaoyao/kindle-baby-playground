@@ -31,8 +31,11 @@ Requirements for validation: Python 3.8+, Node.js. Pillow is needed **only** if 
 # Offline release checks (syntax, ES5 scan, JSON/XML, image refs, server MIME, fake-USB install)
 python tests/validate.py
 
-# Optional: full 25-entry + story-tab browser tour and README screenshots (Edge on Windows/macOS)
+# Optional: full 25-entry + story-tab browser smoke test (Edge on Windows/macOS)
 python tests/browser_smoke.py
+
+# Regenerate README gallery screenshots (25 module screens + stories + overview collage; Pillow optional for collage)
+python scripts/capture_showcase.py
 
 # Rebuild the 24 original procedural cat illustrations (requires Pillow)
 python scripts/generate_original_cat_art.py
