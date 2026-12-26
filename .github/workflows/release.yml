@@ -29,5 +29,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          sed "s/{{TAG}}/${GITHUB_REF_NAME}/g" docs/release-notes.md > /tmp/release-notes.md
           gh release create "${GITHUB_REF_NAME}" dist/*.zip dist/SHA256SUMS.txt \
-            --verify-tag --generate-notes --title "宝宝乐园 ${GITHUB_REF_NAME}"
+            --verify-tag --notes-file /tmp/release-notes.md --title "宝宝乐园 ${GITHUB_REF_NAME}"
